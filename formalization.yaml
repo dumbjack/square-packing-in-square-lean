@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Square Packing Upper Bounds in a Square (n = 11 and n = 17)
+  description: Constructive formalization in Lean 4 of the known upper bounds for
+    packing 11 unit squares into a square of side 3.877084 (Trump, 1979) and 17 unit
+    squares into a square of side 4.6756 (Bidwell, 1998), using exact rational rigid
+    motions and separating-axis certificates.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 52C15
+sources:
+- title: "Packing unit squares in squares: a survey and new results"
+  authors:
+  - Erich Friedman
+  location: Electronic Journal of Combinatorics, Dynamic Survey DS7 (2009)
+  type: paper
+  relationship: formalizes
+  note: Survey documenting the n = 11 upper bound of Walter Trump (1979) and the n = 17 upper bound of John Bidwell (1998).
+- title: Notes on packing 11 and 17 unit squares in a square
+  authors:
+  - Walter Trump (1979)
+  - John Bidwell (1998)
+  location: https://en.wikipedia.org/wiki/Square_packing#In_a_square
+  type: other
+  relationship: formalizes
+  note: Original constructions for SquarePacking.eleven_square_packing_in_square_bound (s(11) <= 3.87708359... < 3.877084) and SquarePacking.seventeen_square_packing_in_square_bound (s(17) <= 4.67553009... < 4.6756).
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/SquarePacking.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/4679f3b8fc7b14b9fd3bc0a775e8847774225aca/FormalConjectures/Wikipedia/SquarePacking.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): SquarePacking.eleven_square_packing_in_square_bound,
+    SquarePacking.seventeen_square_packing_in_square_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/4679f3b8fc7b14b9fd3bc0a775e8847774225aca/FormalConjectures/Wikipedia/SquarePacking.lean
+  relationship: adapts
+  note: Adapted SquarePacking.eleven_square_packing_in_square_bound, SquarePacking.seventeen_square_packing_in_square_bound
+    from upstream commit 4679f3b8fc7b14b9fd3bc0a775e8847774225aca.
+- id: https://github.com/jlevy/squares
+  relationship: adapts
+  note: Exact closed-form algebraic parameterization for n = 11 (trump11/packing.py) and exact rational witness for n = 17 (exp-235-n17-rational-upper/portable-witness.yaml).
+status:
+  scope: Lean 4 formalization by Gemini Neon of SquarePacking.eleven_square_packing_in_square_bound,
+    SquarePacking.seventeen_square_packing_in_square_bound from google-deepmind/formal-conjectures
+    (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry placeholder
+    for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, axiom checks, and upstream alignment checks.
+    No independent human review of the mathematical proof is claimed.
+alignment:
+  namespace: SquarePacking
+  statements:
+  - name: eleven_square_packing_in_square_bound
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/SquarePacking.lean
+      at commit 4679f3b8fc7b14b9fd3bc0a775e8847774225aca.
+  - name: seventeen_square_packing_in_square_bound
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/SquarePacking.lean
+      at commit 4679f3b8fc7b14b9fd3bc0a775e8847774225aca.
